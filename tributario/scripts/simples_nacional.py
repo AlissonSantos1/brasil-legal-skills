@@ -10,9 +10,16 @@ __license__ = "MIT"
 __source__ = "https://github.com/AlissonSantos1/brasil-legal-skills"
 
 import argparse
+import os
+from datetime import date
+
+ANO = int(os.environ.get("ANO") or date.today().year)  # ANO=2026 python3 ... simula outro ano
+if ANO < 2026:
+    raise SystemExit("Só há tabelas a partir de 2026.")
+ALIQ_6A = 0.001 if ANO in (2027, 2028) else 0  # 6ª faixa cai 0,1 ponto em 2027 e 2028 (LC 214/2025, Anexos XVIII, XX e XXII)
 
 
-# Tabelas Simples Nacional 2026 — (limite_faixa, aliquota_nominal, valor_deduzir)
+# Tabelas Simples Nacional 2026 a 2028 — (limite_faixa, aliquota_nominal, valor_deduzir)
 ANEXOS = {
     1: {  # Comércio
         "nome": "Anexo I — Comércio",
@@ -22,7 +29,7 @@ ANEXOS = {
             (720_000, 0.095, 13_860),
             (1_800_000, 0.107, 22_500),
             (3_600_000, 0.143, 87_300),
-            (4_800_000, 0.19, 378_000),
+            (4_800_000, 0.19 - ALIQ_6A, 378_000),
         ],
     },
     3: {  # Serviços (maioria)
@@ -33,7 +40,7 @@ ANEXOS = {
             (720_000, 0.135, 17_640),
             (1_800_000, 0.16, 35_640),
             (3_600_000, 0.21, 125_640),
-            (4_800_000, 0.33, 648_000),
+            (4_800_000, 0.33 - ALIQ_6A, 648_000),
         ],
     },
     5: {  # Serviços profissionais (TI, publicidade)
@@ -44,7 +51,7 @@ ANEXOS = {
             (720_000, 0.195, 9_900),
             (1_800_000, 0.205, 17_100),
             (3_600_000, 0.23, 62_100),
-            (4_800_000, 0.305, 540_000),
+            (4_800_000, 0.305 - ALIQ_6A, 540_000),
         ],
     },
 }
@@ -55,6 +62,9 @@ def calcular_das(receita_mensal: float, rbt12: float, anexo: int) -> dict:
     tabela = ANEXOS.get(anexo)
     if not tabela:
         return {"erro": f"Anexo {anexo} não encontrado. Use 1, 3 ou 5."}
+
+    if rbt12 <= 0 or receita_mensal < 0:
+        return {"erro": "Informe receita não negativa e RBT12 maior que zero."}
 
     # Determina faixa pelo RBT12
     aliquota_nominal = 0
@@ -92,7 +102,7 @@ def main():
     parser.add_argument("--anexo", type=int, default=3, choices=[1, 3, 5], help="Anexo do Simples (1, 3 ou 5)")
     args = parser.parse_args()
 
-    rbt12 = args.rbt12 or args.receita * 12
+    rbt12 = args.rbt12 if args.rbt12 is not None else args.receita * 12
     r = calcular_das(args.receita, rbt12, args.anexo)
 
     if "erro" in r:

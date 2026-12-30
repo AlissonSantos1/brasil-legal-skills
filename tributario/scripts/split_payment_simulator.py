@@ -12,96 +12,27 @@ __source__ = "https://github.com/AlissonSantos1/brasil-legal-skills"
 
 import argparse
 
-# ---------------------------------------------------------------------------
-# Tabelas tributárias
-# ---------------------------------------------------------------------------
+# Alíquotas por ano (ADCT, arts. 125 a 129). Oficiais até 2028; depois, hipótese:
+#  - CBS cheia = 10,4% + 0,1 ponto; IBS cheio = o que falta para a soma informada em --soma-cheia
+#  - IBS de 2029 a 2032 = parte do IBS cheio igual à parte de ICMS/ISS que deixa de ser cobrada
+CBS_CHEIA = 0.105
+IBS_PARCELA = {2029: 0.10, 2030: 0.20, 2031: 0.30, 2032: 0.40, 2033: 1.00}
 
-# Simples Nacional — alíquotas efetivas aproximadas por Anexo/faixa
-# (usado apenas como referência para o regime atual)
-SIMPLES_ALIQ = {
-    1: 0.040,   # Comércio — Anexo I
-    2: 0.045,   # Indústria — Anexo II
-    3: 0.060,   # Serviços geral — Anexo III
-    4: 0.045,   # Construção/limpeza — Anexo IV
-    5: 0.155,   # TI/publicidade — Anexo V
-}
-
-# Alíquotas PIS+COFINS por regime (atual)
-PIS_COFINS = {
-    "simples":   0.000,   # já dentro do DAS
-    "presumido": 0.0365,  # cumulativo
-    "real":      0.0925,  # não-cumulativo
-    "mei":       0.000,
-}
-
-# ICMS médio estimado por regime (simplificado)
-ICMS_EST = {
-    "simples":   0.000,   # dentro do DAS
-    "presumido": 0.120,
-    "real":      0.120,
-    "mei":       0.000,
-}
-
-# ISS médio (serviços)
-ISS_EST = {
-    "simples":   0.000,
-    "presumido": 0.040,
-    "real":      0.040,
-    "mei":       0.000,
-}
-
-# ---------------------------------------------------------------------------
-# Split payment — projeção de alíquotas por fase (EC 132/2023 + LC 214/2025)
-# ---------------------------------------------------------------------------
-
-FASES_SPLIT = {
-    2026: {"cbs": 0.009, "ibs": 0.001, "nota": "Ano-teste — recolhimento DISPENSADO"},
-    2027: {"cbs": 0.018, "ibs": 0.002, "nota": "Início efetivo — alíquotas reduzidas"},
-    2028: {"cbs": 0.040, "ibs": 0.010, "nota": "Transição acelerada"},
-    2029: {"cbs": 0.060, "ibs": 0.020, "nota": "PIS/COFINS reduzem proporcionalmente"},
-    2031: {"cbs": 0.080, "ibs": 0.100, "nota": "ICMS/ISS reduzem proporcionalmente"},
-    2033: {"cbs": 0.088, "ibs": 0.177, "nota": "Plena vigência — estimativa Fazenda"},
-}
+def aliquotas(ano: int, soma_cheia: float) -> tuple[float, float, str]:
+    if ano == 2026:
+        return 0.009, 0.001, "Ano-teste — sem recolhimento para quem cumpre as obrigações acessórias"
+    if ano <= 2028:
+        return 0.104, 0.001, "CBS cobrada desde 01/03/2027 (acordo sujeito a referendo do STF); fim de PIS/COFINS"
+    nota = "ICMS e ISS extintos" if ano == 2033 else f"ICMS/ISS caem para {1 - IBS_PARCELA[ano]:.0%} das alíquotas"
+    return CBS_CHEIA, (soma_cheia - CBS_CHEIA) * IBS_PARCELA[ano], f"{nota} — alíquotas são hipótese"
 
 # Taxa de split por canal (% do pagamento que passa pelo sistema financeiro)
 SPLIT_TAXA_CANAL = {
-    "pix":    1.00,   # 100% interceptado pelo Banco Central
-    "cartao": 1.00,   # 100% interceptado pela adquirente
-    "boleto": 1.00,   # 100% interceptado pelo banco emissor
-    "dinheiro": 0.00, # autodeclaração — empresa recolhe normalmente
+    "pix":    1.00,
+    "cartao": 1.00,
+    "boleto": 1.00,
+    "dinheiro": 0.00, # empresa recolhe normalmente
 }
-
-# Prazo médio de recolhimento no modelo atual (dias)
-PRAZO_RECOLHIMENTO_ATUAL = {
-    "simples":   30,
-    "presumido": 25,
-    "real":      20,
-    "mei":       30,
-}
-
-# ---------------------------------------------------------------------------
-# Cálculos
-# ---------------------------------------------------------------------------
-
-def aliquota_atual(regime: str, atividade: str, anexo: int) -> float:
-    """Alíquota total aproximada de impostos sobre receita no modelo atual."""
-    if regime == "simples":
-        return SIMPLES_ALIQ.get(anexo, 0.06)
-    elif regime == "mei":
-        return 0.0
-    elif regime == "presumido":
-        base = PIS_COFINS["presumido"]
-        if atividade == "servico":
-            return base + ISS_EST["presumido"]
-        else:
-            return base + ICMS_EST["presumido"]
-    else:  # real
-        base = PIS_COFINS["real"]
-        if atividade == "servico":
-            return base + ISS_EST["real"]
-        else:
-            return base + ICMS_EST["real"]
-
 
 def split_efetivo(
     faturamento: float,
@@ -114,7 +45,6 @@ def split_efetivo(
 ) -> dict:
     """Calcula quanto é retido pelo split e quanto chega para a empresa."""
     aliq_split = cbs + ibs
-    total_pct = pix_pct + cartao_pct + boleto_pct + dinheiro_pct
 
     retido = 0.0
     por_canal = {}
@@ -140,40 +70,20 @@ def split_efetivo(
     }
 
 
-def calcular_float_atual(
-    faturamento: float,
-    aliq: float,
-    prazo_dias: int,
-    custo_capital_aa: float = 0.12,
-) -> dict:
-    """Valor financeiro do float (imposto que fica na empresa por prazo_dias)."""
-    imposto_mensal = faturamento * aliq
-    custo_dia = custo_capital_aa / 365
-    valor_float = imposto_mensal * custo_dia * prazo_dias
-    return {
-        "imposto_mensal": imposto_mensal,
-        "prazo_dias": prazo_dias,
-        "valor_float": valor_float,
-        "custo_capital_aa_pct": custo_capital_aa * 100,
-    }
-
-
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
 def main():
     parser = argparse.ArgumentParser(
-        description=f"Simulador Split Payment — Reforma Tributária 2026 | {__author__} | {__source__}"
+        description=f"Simulador Split Payment — Reforma Tributária | {__author__} | {__source__}"
     )
     parser.add_argument("--faturamento", type=float, required=True,
                         help="Faturamento mensal bruto (R$)")
     parser.add_argument("--regime", choices=["mei","simples","presumido","real"],
                         required=True, help="Regime tributário atual")
-    parser.add_argument("--atividade", choices=["comercio","servico","industria"],
-                        default="servico", help="Atividade principal (padrão: servico)")
-    parser.add_argument("--anexo", type=int, choices=[1,2,3,4,5], default=3,
-                        help="Anexo do Simples Nacional (padrão: 3 — serviços gerais)")
+    parser.add_argument("--por-fora", action="store_true",
+                        help="Simples que optou por pagar CBS e IBS fora do DAS")
     parser.add_argument("--pix",      type=float, default=60,
                         help="Percentual recebido via Pix (padrão: 60%%)")
     parser.add_argument("--cartao",   type=float, default=30,
@@ -184,9 +94,21 @@ def main():
                         help="Percentual recebido em dinheiro/TED (padrão: 5%%)")
     parser.add_argument("--custo-capital", type=float, default=12.0,
                         help="Custo de capital anual %% (padrão: 12%%)")
-    parser.add_argument("--ano", type=int, choices=[2026,2027,2028,2029,2031,2033],
-                        default=2027, help="Ano de referência para alíquotas split (padrão: 2027)")
+    parser.add_argument("--prazo", type=int, default=25,
+                        help="Dias entre receber a venda e recolher o tributo hoje (padrão: 25)")
+    parser.add_argument("--soma-cheia", type=float, default=26.5,
+                        help="Hipótese para CBS + IBS em 2033, em %% (padrão: 26.5)")
+    parser.add_argument("--ano", type=int, choices=range(2026, 2034),
+                        default=2027, help="Ano de referência (padrão: 2027)")
     args = parser.parse_args()
+    if args.faturamento <= 0 or args.prazo < 0 or not 10.5 <= args.soma_cheia <= 100:
+        parser.error("Confira --faturamento (> 0), --prazo (>= 0) e --soma-cheia (10.5 a 100).")
+    if min(args.pix, args.cartao, args.boleto, args.dinheiro) < 0:
+        parser.error("Os percentuais de pagamento não podem ser negativos.")
+    if args.regime == "mei" or (args.regime == "simples" and not args.por_fora):
+        print("\nMEI e Simples pagam CBS e IBS dentro do DAS por padrão: a simulação não se aplica.")
+        print("Simples que optou por pagar CBS e IBS por fora: use --por-fora. O MEI não tem essa opção.")
+        return
 
     w = 70
     fat = args.faturamento
@@ -207,35 +129,18 @@ def main():
     print(f"  SIMULADOR DE SPLIT PAYMENT — REFORMA TRIBUTÁRIA EC 132/2023")
     print(f"{'='*w}")
     print(f"  Faturamento mensal:  R$ {fat:,.2f}")
-    print(f"  Regime:              {args.regime.upper()}" +
-          (f" — Anexo {args.anexo}" if args.regime == "simples" else ""))
-    print(f"  Atividade:           {args.atividade}")
+    print(f"  Regime:              {args.regime.upper()}")
     print(f"  Canais:              Pix {pix:.0f}% · Cartão {cartao:.0f}%"
           f" · Boleto {boleto:.0f}% · Dinheiro {dinheiro:.0f}%")
     print(f"  Ano referência:      {args.ano}")
 
-    # --- Modelo atual ---
-    aliq = aliquota_atual(args.regime, args.atividade, args.anexo)
-    prazo = PRAZO_RECOLHIMENTO_ATUAL[args.regime]
-    float_info = calcular_float_atual(fat, aliq, prazo, custo_cap)
-
-    print(f"\n  {'─'*68}")
-    print(f"  MODELO ATUAL")
-    print(f"  {'─'*68}")
-    print(f"  Alíquota efetiva estimada:   {aliq*100:.1f}%")
-    print(f"  Imposto recolhido/mês:       R$ {float_info['imposto_mensal']:,.2f}")
-    print(f"  Prazo para recolher:         {prazo} dias")
-    print(f"  Valor do float (benefício):  R$ {float_info['valor_float']:,.2f}/mês")
-    print(f"  (custo de capital {args.custo_capital:.0f}% a.a. aplicado aos {prazo} dias de float)")
-
-    # --- Split payment ---
-    fase = FASES_SPLIT.get(args.ano, FASES_SPLIT[2027])
-    cbs, ibs = fase["cbs"], fase["ibs"]
+    soma_cheia = args.soma_cheia / 100
+    cbs, ibs, nota = aliquotas(args.ano, soma_cheia)
     split = split_efetivo(fat, pix, cartao, boleto, dinheiro, cbs, ibs)
 
     print(f"\n  {'─'*68}")
     print(f"  SPLIT PAYMENT — ANO {args.ano}")
-    print(f"  {fase['nota']}")
+    print(f"  {nota}")
     print(f"  {'─'*68}")
     print(f"  CBS: {cbs*100:.1f}%  |  IBS: {ibs*100:.1f}%  |  Total split: {(cbs+ibs)*100:.1f}%")
     print(f"\n  Por canal de pagamento:")
@@ -254,51 +159,16 @@ def main():
     print(f"  Recebido pela empresa:       R$ {split['recebido_total']:,.2f}")
 
     # --- Impacto no capital de giro ---
-    perda_float = float_info["valor_float"]
-    imposto_split_mensal = split["retido_total"]
-    imposto_atual_mensal = float_info["imposto_mensal"]
-
     print(f"\n  {'─'*68}")
     print(f"  IMPACTO NO CAPITAL DE GIRO")
     print(f"  {'─'*68}")
-
     if args.ano == 2026:
-        print(f"\n  ✅ 2026 é ano-teste: CBS/IBS são destacados na nota, mas NÃO são recolhidos.")
-        print(f"     Impacto real no fluxo de caixa: R$ 0,00")
-        print(f"     Use este ano para se preparar para 2027.")
+        print("  Ano-teste: CBS e IBS são destacados na nota e não são recolhidos. Impacto: R$ 0,00")
     else:
-        delta_caixa = imposto_split_mensal - imposto_atual_mensal
-
-        if delta_caixa > 0:
-            print(f"\n  Você passará a pagar R$ {delta_caixa:,.2f}/mês a MAIS em tributos")
-            print(f"  (alíquota nova CBS+IBS > regime atual para este perfil)")
-        else:
-            print(f"\n  Diferença de alíquota: R$ {abs(delta_caixa):,.2f}/mês a menos em tributos")
-            print(f"  (alíquota nova CBS+IBS < regime atual — tendência benéfica)")
-
-        print(f"\n  Perda do float (dinheiro que ficava na empresa antes de pagar):")
-        print(f"  R$ {perda_float:,.2f}/mês (equivale a capital de giro que precisará repor)")
-
-        necessidade_giro = imposto_split_mensal + perda_float
-        print(f"\n  Necessidade de capital de giro adicional estimada:")
-        print(f"  R$ {necessidade_giro:,.2f}/mês  |  R$ {necessidade_giro*12:,.2f}/ano")
-
-        print(f"\n  Recomendações:")
-        if necessidade_giro > fat * 0.05:
-            print(f"  ⚠️  ALTO IMPACTO — {necessidade_giro/fat*100:.1f}% do faturamento em capital de giro")
-            print(f"     → Renegociar prazos com fornecedores")
-            print(f"     → Considerar linha de crédito de giro")
-            print(f"     → Revisar pricing considerando custo de capital")
-        else:
-            print(f"  ✅ IMPACTO MODERADO — {necessidade_giro/fat*100:.1f}% do faturamento")
-            print(f"     → Ajuste de fluxo de caixa deve ser suficiente")
-
-        # Ajuste de preço sugerido
-        ajuste_preco = (necessidade_giro / fat) * 100
-        print(f"\n  Ajuste de preço para neutralizar o impacto: +{ajuste_preco:.2f}%")
-        preco_atual = 1000
-        preco_novo = preco_atual * (1 + ajuste_preco / 100)
-        print(f"  Exemplo: serviço de R$ 1.000 → R$ {preco_novo:,.2f} com o ajuste")
+        # saldo médio do tributo que hoje fica na conta entre receber e recolher
+        giro = split["retido_total"] * args.prazo / 30
+        print(f"  Caixa que deixa de girar:    R$ {giro:,.2f}  ({args.prazo} dias de prazo)")
+        print(f"  Custo de repor esse caixa:   R$ {giro * custo_cap / 12:,.2f}/mês  ({args.custo_capital:.0f}% a.a.)")
 
     # --- Projeção 2026-2033 ---
     print(f"\n  {'─'*68}")
@@ -306,17 +176,19 @@ def main():
     print(f"  {'─'*68}")
     print(f"  {'Ano':<6}  {'CBS':>6}  {'IBS':>6}  {'Split total':>11}  {'Retido/mês':>12}  Status")
     print(f"  {'─'*66}")
-    for ano, f in sorted(FASES_SPLIT.items()):
-        s = split_efetivo(fat, pix, cartao, boleto, dinheiro, f["cbs"], f["ibs"])
+    for ano in range(2026, 2034):
+        c, i, _ = aliquotas(ano, soma_cheia)
+        s = split_efetivo(fat, pix, cartao, boleto, dinheiro, c, i)
         marcador = " ◄" if ano == args.ano else ""
         dispensado = " (dispensado)" if ano == 2026 else ""
-        print(f"  {ano:<6}  {f['cbs']*100:>5.1f}%  {f['ibs']*100:>5.1f}%"
-              f"  {(f['cbs']+f['ibs'])*100:>9.1f}%"
+        print(f"  {ano:<6}  {c*100:>5.1f}%  {i*100:>5.1f}%"
+              f"  {(c+i)*100:>9.1f}%"
               f"  R$ {s['retido_total']:>10,.2f}{dispensado}{marcador}")
 
     print(f"\n{'='*w}")
-    print("\n⚠️  Projeções baseadas em estimativas do Ministério da Fazenda e LC 214/2025.")
-    print("    Alíquotas definitivas serão fixadas em lei complementar.")
+    print("\n⚠️  Sem data oficial de obrigatoriedade do split até 30/12/2026: um ato conjunto define a implantação.")
+    print("    Valores são o débito cheio sobre o faturamento, sem créditos das compras nem alíquotas reduzidas.")
+    print("    De 2029 em diante as alíquotas são hipótese. Não compare com a carga atual.")
     print("    Consulte seu contador para planejamento tributário personalizado.")
     print(f"\n  brasil-legal-skills · {__author__} · {__source__}")
 

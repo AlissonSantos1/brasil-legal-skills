@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Calculadora de INSS Progressivo 2026 — Empregado CLT
+Calculadora de INSS Progressivo — Empregado CLT
 Autor: Alisson Santos — github.com/AlissonSantos1/brasil-legal-skills
 Copyright (c) 2026 Alisson Santos. Licença MIT.
 """
@@ -10,27 +10,36 @@ __license__ = "MIT"
 __source__ = "https://github.com/AlissonSantos1/brasil-legal-skills"
 
 import argparse
+import os
+from datetime import date
+
+ANO = int(os.environ.get("ANO") or date.today().year)  # ANO=2026 python3 ... simula outro ano
+if ANO < 2026:
+    raise SystemExit("Só há tabelas a partir de 2026.")
+# ponytail: a portaria do INSS 2027 não tinha saído em 30/12/2026; ao sair, separar a tabela por ano aqui
+AVISO_TABELA = "" if ANO == 2026 else (
+    "\n⚠️  Tabelas de INSS e IRRF ainda são as de 2026. Confira a portaria do ano no gov.br/inss.")
 
 # Tabela progressiva INSS 2026 — Empregado CLT (faixa, alíquota)
 TABELA_CLT = [
-    (1_518.00,  0.075),
-    (2_793.88,  0.090),
-    (4_190.83,  0.120),
-    (8_157.41,  0.140),
+    (1_621.00,  0.075),
+    (2_902.84,  0.090),
+    (4_354.27,  0.120),
+    (8_475.55,  0.140),
 ]
 
-TETO_INSS    = 8_157.41
-SALARIO_MIN  = 1_518.00
+TETO_INSS    = 8_475.55
+SALARIO_MIN  = 1_621.00 if ANO == 2026 else 1_743.00  # Decreto 13.219/2026
 
 # Contribuição autônomo (contribuinte individual)
 ALIQ_AUTONOMO_PLENO      = 0.20  # 20% — todos os benefícios
 ALIQ_AUTONOMO_SIMPLES    = 0.11  # 11% — aposenta só por idade
 ALIQ_MEI                 = 0.05  # 5% do salário mínimo
-VALOR_MEI_2026           = SALARIO_MIN * ALIQ_MEI  # R$ 75,90
+VALOR_MEI                = SALARIO_MIN * ALIQ_MEI
 
 
 def calcular_inss_clt(salario: float) -> dict:
-    """Calcula INSS progressivo para empregado CLT 2026."""
+    """Calcula INSS progressivo para empregado CLT."""
     base = min(salario, TETO_INSS)
     total = 0.0
     detalhes = []
@@ -62,8 +71,9 @@ def calcular_inss_clt(salario: float) -> dict:
 
 
 def calcular_inss_autonomo(salario_contribuicao: float, plano: str = "pleno") -> dict:
-    """Calcula INSS para autônomo/contribuinte individual 2026."""
-    base = max(SALARIO_MIN, min(salario_contribuicao, TETO_INSS))
+    """Calcula INSS para autônomo/contribuinte individual."""
+    # 11% só incide sobre o salário mínimo (Lei 8.212/1991, art. 21, § 2º)
+    base = SALARIO_MIN if plano == "simplificado" else max(SALARIO_MIN, min(salario_contribuicao, TETO_INSS))
     aliquota = ALIQ_AUTONOMO_SIMPLES if plano == "simplificado" else ALIQ_AUTONOMO_PLENO
     total = base * aliquota
     return {
@@ -81,16 +91,18 @@ def calcular_inss_autonomo(salario_contribuicao: float, plano: str = "pleno") ->
 
 def main():
     parser = argparse.ArgumentParser(
-        description=f"Calculadora INSS 2026 | {__author__} | {__source__}"
+        description=f"Calculadora INSS {ANO} | {__author__} | {__source__}"
     )
-    parser.add_argument("--salario", type=float, required=True,
-                        help="Salário bruto mensal (R$)")
+    parser.add_argument("--salario", type=float,
+                        help="Salário bruto mensal (R$); obrigatório para clt e autonomo-pleno")
     parser.add_argument("--tipo", choices=["clt", "autonomo-pleno", "autonomo-simplificado", "mei"],
                         default="clt", help="Tipo de contribuição (padrão: clt)")
     args = parser.parse_args()
+    if args.salario is None and args.tipo in ("clt", "autonomo-pleno"):
+        parser.error(f"--salario é obrigatório para --tipo {args.tipo}")
 
     print("\n" + "=" * 56)
-    print("  CÁLCULO INSS 2026")
+    print(f"  CÁLCULO INSS {ANO}")
     print("=" * 56)
 
     if args.tipo == "clt":
@@ -111,13 +123,13 @@ def main():
 
     elif args.tipo == "mei":
         print(f"  Modalidade: MEI")
-        print(f"  Contribuição fixa: 5% × R$ {SALARIO_MIN:,.2f} = R$ {VALOR_MEI_2026:.2f}/mês")
-        print(f"  ⚠️  MEI aposenta apenas por IDADE (mín. 60F / 65M + 15 anos contrib.)")
+        print(f"  Contribuição fixa: 5% × R$ {SALARIO_MIN:,.2f} = R$ {VALOR_MEI:.2f}/mês")
+        print(f"  ⚠️  MEI aposenta apenas por IDADE (62F / 65M)")
         print(f"  ⚠️  Não garante aposentadoria por TEMPO de contribuição.")
 
     else:
         plano = "simplificado" if "simplificado" in args.tipo else "pleno"
-        r = calcular_inss_autonomo(args.salario, plano)
+        r = calcular_inss_autonomo(args.salario or SALARIO_MIN, plano)
         print(f"  Modalidade: Autônomo — plano {r['plano']}")
         print(f"  Salário de contribuição: R$ {r['salario_contribuicao']:>8,.2f}")
         print(f"  Alíquota:               {r['aliquota_pct']:>8.1f}%")
@@ -125,6 +137,10 @@ def main():
         print(f"\n  📋 {r['observacao']}")
 
     print("=" * 56)
+    if args.tipo in ("clt", "autonomo-pleno") and AVISO_TABELA:
+        print(AVISO_TABELA)
+    if ANO > 2027:
+        print("\n⚠️  Salário mínimo usado é o de 2027. Atualize o script.")
     print("\n⚠️  Consulte um contador para planejamento previdenciário.")
     print(f"\n  brasil-legal-skills · {__author__} · {__source__}")
 

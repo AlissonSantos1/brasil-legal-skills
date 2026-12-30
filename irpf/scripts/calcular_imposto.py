@@ -12,18 +12,18 @@ __source__ = "https://github.com/AlissonSantos1/brasil-legal-skills"
 import argparse
 
 
-# Tabela progressiva IRPF 2026 (anual)
+# Exercício 2027 (renda de 2026)
 TABELA_PROGRESSIVA = [
-    (27_108.00, 0.0, 0.0),
-    (33_919.80, 0.075, 2_033.10),
-    (45_012.60, 0.15, 4_576.95),
-    (55_976.16, 0.225, 7_953.46),
-    (float("inf"), 0.275, 10_750.00),
+    (29_145.60, 0.0, 0.0),
+    (33_919.80, 0.075, 2_185.92),
+    (45_012.60, 0.15, 4_729.91),
+    (55_976.16, 0.225, 8_105.85),
+    (float("inf"), 0.275, 10_904.66),
 ]
 
 DEDUCAO_DEPENDENTE = 2_275.08
 DEDUCAO_SIMPLIFICADO_PERC = 0.20
-LIMITE_SIMPLIFICADO = 16_754.34
+LIMITE_SIMPLIFICADO = 17_640.00
 
 
 def calcular_imposto_anual(renda_bruta: float, dependentes: int = 0,
@@ -35,18 +35,19 @@ def calcular_imposto_anual(renda_bruta: float, dependentes: int = 0,
 
     deducao_dependentes = dependentes * DEDUCAO_DEPENDENTE
     total_deducoes_completo = (
-        inss + previdencia_privada + deducao_dependentes +
+        inss + min(previdencia_privada, renda_bruta * 0.12) +  # PGBL: até 12%
+        deducao_dependentes +
         deducoes_saude + educacao_dedutivel
     )
 
     # Modelo completo
     base_completo = max(0, renda_bruta - total_deducoes_completo)
-    imposto_completo = _calcular_imposto_tabela(base_completo)
+    imposto_completo = _reduzir(_calcular_imposto_tabela(base_completo), renda_bruta)
 
     # Modelo simplificado
     deducao_simplificado = min(renda_bruta * DEDUCAO_SIMPLIFICADO_PERC, LIMITE_SIMPLIFICADO)
     base_simplificado = max(0, renda_bruta - deducao_simplificado)
-    imposto_simplificado = _calcular_imposto_tabela(base_simplificado)
+    imposto_simplificado = _reduzir(_calcular_imposto_tabela(base_simplificado), renda_bruta)
 
     melhor = "completo" if imposto_completo <= imposto_simplificado else "simplificado"
 
@@ -66,6 +67,16 @@ def calcular_imposto_anual(renda_bruta: float, dependentes: int = 0,
         "economia": abs(imposto_completo - imposto_simplificado),
     }
 
+
+def _reduzir(imposto: float, renda: float) -> float:
+    """Redução anual da Lei 15.270/2025 sobre os rendimentos tributáveis."""
+    if renda <= 60_000:
+        reducao = 2_694.15
+    elif renda <= 88_200:
+        reducao = 8_429.73 - 0.095575 * renda
+    else:
+        reducao = 0.0
+    return max(0.0, round(imposto - reducao, 2))
 
 def _calcular_imposto_tabela(base: float) -> float:
     """Aplica tabela progressiva."""
@@ -91,7 +102,7 @@ def main():
     )
 
     print("\n" + "=" * 50)
-    print("  CÁLCULO IRPF 2026 — TABELA PROGRESSIVA")
+    print("  IRPF EXERCÍCIO 2027 (RENDA DE 2026)")
     print("=" * 50)
     print(f"  Renda bruta anual: R$ {resultado['renda_bruta']:,.2f}")
     print()
