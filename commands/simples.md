@@ -35,7 +35,7 @@ Após receber os dados:
 1. Calcule o DAS mensal com alíquota efetiva
 2. Compare com Lucro Presumido (se aplicável ao porte)
 3. Alerte se o faturamento está próximo do limite de R$ 4,8 mi/ano
-4. Para MEI: alerte se está próximo do limite de R$ 81 mil/ano
+4. Para MEI: alerte se está próximo do limite do ano: R$ 81 mil em 2026, R$ 110 mil em 2027 (LC 238/2026)
 
 ## Atalhos
 

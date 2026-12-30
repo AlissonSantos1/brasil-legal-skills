@@ -14,6 +14,8 @@ tags: [licitacao, pregao, edital, governo, fornecedor-publico, lei-14133, sicaf,
 > ⚠️ Orientação educativa. Para participação em licitações reais, consulte sempre o
 > edital completo e, se necessário, um advogado especialista em direito administrativo.
 
+> Valores conferidos em fontes oficiais em 30/12/2026. **Ainda sem publicação oficial nessa data:** tabela e teto do INSS 2027, limites da Lei 14.133 para 2027 e regras do IRPF 2027. Em 2027, confira esses três na fonte antes de usar.
+
 ---
 
 ## O que é licitação?
@@ -50,7 +52,7 @@ Correios) **não** usam a Lei 14.133/2021 — têm regramento próprio na **Lei 
 | **3. Propostas e lances** | Fornecedores enviam propostas; sessão de lances no pregão |
 | **4. Julgamento** | Análise das propostas pelo critério do edital |
 | **5. Habilitação** | Verificação dos documentos do vencedor |
-| **6. Recursal** | Prazo de 3 dias úteis para recurso/impugnação |
+| **6. Recursal** | Recurso em 3 dias úteis (a impugnação do edital é antes da sessão) |
 | **7. Homologação** | Autoridade ratifica o resultado e adjudica o objeto |
 
 ---
@@ -73,17 +75,16 @@ Correios) **não** usam a Lei 14.133/2021 — têm regramento próprio na **Lei 
 
 ### Dispensa de licitação — rol taxativo (art. 75)
 A lei lista os casos permitidos. Os principais:
-- **Valor baixo:** bens/serviços até **R$ 57.900** | obras/engenharia até **R$ 115.800**
+- **Valor baixo:** bens e demais serviços até **R$ 65.492,11** | obras, engenharia e manutenção de veículos até **R$ 130.984,20** (Decreto 12.807/2025, valores de 2026). Os de 2027 saem por ato do Ministério da Gestão, divulgado no PNCP; não publicados até 30/12/2026
 - **Emergência ou calamidade pública**
 - **Compras com entrega imediata** sem obrigações futuras
 - **Segurança nacional** (sigiloso)
-- **Fornecedor único** no mercado (quando comprovado)
 
 ### Inexigibilidade (art. 74)
 Ocorre quando a **competição é impossível**. Exemplos:
 - Fornecedor **exclusivo** por natureza (um único fabricante no mundo)
 - Contratação de **artistas consagrados** (pelo nome, não pela empresa)
-- Serviços técnicos de **notória especialização** com natureza singular
+- Serviços técnicos especializados, de natureza predominantemente intelectual, com profissional de **notória especialização** (vedado para publicidade e divulgação)
 
 > A diferença prática: na **dispensa** a competição é possível mas a lei autoriza não licitar;
 > na **inexigibilidade** a competição é simplesmente inviável.
@@ -100,7 +101,7 @@ Ocorre quando a **competição é impossível**. Exemplos:
 | Sustentabilidade | Não prevista | Critério de julgamento |
 | Ciclo de vida | Não previsto | Considerado na avaliação |
 | Planejamento | Menos rigoroso | Estudo técnico preliminar obrigatório |
-| Vigência | Revogada em dez/2023 (MP 1.167/2023) | Vigente — lei atual |
+| Vigência | Revogada em 30/12/2023 (LC 198/2023) | Vigente — lei atual |
 
 > Contratos firmados sob a Lei 8.666/93 continuam regidos por ela até o término.
 
@@ -207,19 +208,26 @@ Criado pela Lei 14.133/2021 (art. 174), é o portal **oficial e obrigatório** d
 
 | Benefício | Como funciona |
 |-----------|--------------|
-| **Empate ficto** | ME/EPP com proposta até 5% acima da melhor pode apresentar nova oferta e ganhar |
+| **Empate ficto** | ME/EPP com proposta até **10%** acima da melhor (**5% no pregão**) pode apresentar nova oferta e ganhar (LC 123, art. 44) |
 | **Regularidade fiscal diferida** | Pode apresentar certidões com restrição — tem prazo para regularizar após habilitação |
-| **Exclusividade** | Licitações até R$ 57.900 são **exclusivas** para ME/EPP (quando há 3+ fornecedoras no mercado) |
-| **Subcontratação obrigatória** | Órgãos podem exigir que grandes empresas subcontratem ME/EPP no objeto |
+| **Exclusividade** | Itens de contratação **exclusivos** para ME/EPP (LC 123, arts. 48, I, e 49; quando há 3+ fornecedoras): até **R$ 80.000,00** em 2026; a partir de 01/01/2027, até o valor do art. 75, I, da Lei 14.133 (R$ 130.984,20 na tabela de 2026), por força da LC 238/2026, art. 8º. O órgão também poderá fazer licitação só para MEI até metade do valor do art. 75, II |
+| **Subcontratação obrigatória** | Em obras e serviços, órgãos podem exigir que grandes empresas subcontratem ME/EPP no objeto |
 | **Cota reservada** | Até 25% do objeto pode ser reservado para ME/EPP em licitações de bens divisíveis |
+
+---
+
+## Contratos com mão de obra: jornada menor (EC 141/2026, art. 9º)
+
+Contrato vigente em 16/10/2026 com mão de obra direta deve ser aditado para manter o equilíbrio econômico-financeiro em até 1 ano da emenda. A redução da jornada vale do aditivo ou, sem ele, do fim desse prazo, sem cortar salário. Em proposta nova, calcule a planilha com 42h semanais e 2 repousos (40h a partir de 16/12/2027).
 
 ---
 
 ## Recursos administrativos
 
-- **Prazo:** 3 dias úteis após o ato impugnado (habilitação/inabilitação, julgamento)
+- **Intenção de recorrer:** manifeste na hora, na sessão, em julgamento e habilitação; sem isso perde o direito (art. 165, § 1º)
+- **Prazo:** 3 dias úteis da intimação ou da ata
 - **Efeito suspensivo:** automático para habilitação e julgamento de propostas
-- **Contrarrazões:** demais licitantes têm 3 dias para responder
+- **Contrarrazões:** demais licitantes têm 3 dias úteis para responder
 - **Onde protocolar:** na própria plataforma eletrônica ou por escrito ao órgão
 - **Impugnação do edital:** prazo de **3 dias úteis** antes da sessão (qualquer interessado pode questionar)
 
