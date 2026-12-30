@@ -12,6 +12,8 @@ tags: [contratos, locacao, prestacao-servicos, compra-venda, direito-civil]
 > ⚠️ Contratos gerados são modelos orientativos. Para contratos de alto valor
 > ou complexidade, consulte advogado habilitado na OAB.
 
+> Valores conferidos em fontes oficiais em 30/12/2026. **Ainda sem publicação oficial nessa data:** tabela e teto do INSS 2027, limites da Lei 14.133 para 2027 e regras do IRPF 2027. Em 2027, confira esses três na fonte antes de usar.
+
 ---
 
 ## Elementos essenciais de qualquer contrato (CC, art. 104)
@@ -30,9 +32,9 @@ tags: [contratos, locacao, prestacao-servicos, compra-venda, direito-civil]
 ## Contrato de Locação (Lei 8.245/91)
 
 ### Cláusulas obrigatórias
-- Prazo (mínimo 30 meses para residencial — evitar rescisão antecipada)
+- Prazo (não há mínimo; com 30 meses ou mais por escrito o locador retoma ao fim do prazo, sem motivo: arts. 46 e 47)
 - Valor do aluguel e índice de reajuste (IGP-M ou IPCA)
-- Garantia locatícia: caução (até 3 meses), fiador, seguro-fiança ou depósito
+- Garantia locatícia: **uma só** entre caução (em dinheiro, até 3 meses), fiança, seguro-fiança ou cessão fiduciária de quotas (art. 37)
 - Obrigações do locador e locatário
 - Regras para rescisão antecipada (multa proporcional)
 
@@ -40,12 +42,12 @@ tags: [contratos, locacao, prestacao-servicos, compra-venda, direito-civil]
 - Preferência na compra do imóvel (direito de preferência — art. 27)
 - Recibo de pagamento
 - Imóvel em condições habitáveis
-- 90 dias de aviso antes de retomada por uso próprio
+- Durante o prazo do contrato o locador não retoma o imóvel, nem para uso próprio (art. 4º)
 
 ### Direitos do proprietário
 - Receber aluguel em dia
 - Imóvel devolvido no mesmo estado
-- Ação de despejo por falta de pagamento (3 meses de inadimplência)
+- Ação de despejo por falta de pagamento (cabe desde o primeiro atraso, art. 9º, III)
 
 ---
 
@@ -87,6 +89,7 @@ tags: [contratos, locacao, prestacao-servicos, compra-venda, direito-civil]
 ---
 
 ## Assinatura Digital no Brasil
-- **ICP-Brasil (GOV.BR):** aceita em todos os documentos legais
+- **ICP-Brasil:** assinatura qualificada, a de maior força
+- **GOV.BR:** assinatura avançada (Lei 14.063/2020), diferente da ICP-Brasil; não serve para todo ato
 - **DocuSign, ClickSign, D4Sign:** aceitos para contratos privados
 - Contratos digitais têm a mesma validade jurídica de físicos assinados (CC, art. 107 e MP 2.200-2/2001)

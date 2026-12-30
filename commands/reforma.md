@@ -53,15 +53,14 @@ A EC 132/2023 elimina **5 impostos** e cria **3 novos**:
 
 | Período | O que acontece |
 |---------|---------------|
-| **2026** | Ano-teste: CBS 0,9% + IBS 0,1% destacados na nota, mas **dispensados de recolhimento** |
-| **2027** | CBS e IBS começam a ser efetivamente recolhidos (alíquotas baixas) |
-| **2029** | Transição intensa: PIS/COFINS reduzem, CBS/IBS aumentam |
-| **2032** | Extinção de PIS/COFINS e IPI |
+| **2026 a 28/02/2027** | Teste. Em 2026: CBS 0,9% + IBS 0,1%, **dispensados de recolhimento** para quem cumpre as obrigações acessórias. Desde 01/01/2027 a nota destaca CBS 10,4% e IBS 0,1%, ainda sem recolhimento |
+| **01/03/2027 a 2028** | CBS cobrada a 10,4% e IBS a 0,1%; **fim de PIS e COFINS**; IPI zerado, salvo exceções ligadas à ZFM; começa o Imposto Seletivo |
+| **2029 a 2032** | ICMS e ISS caem para 90%, 80%, 70% e 60% das alíquotas; o IBS sobe |
 | **2033** | Extinção de ICMS e ISS — IBS/CBS em plena vigência |
 
-> ⚠️ As alíquotas plenas de CBS e IBS ainda serão definidas em lei complementar.
-> Estimativa do Ministério da Fazenda: **CBS ~8,8% + IBS ~17,7% = ~26,5% combinado**
-> (com crédito pleno — não cumulativo).
+> ⚠️ O início em 01/03/2027 vem de acordo homologado no STF, ainda sujeito a referendo do Plenário
+> ([comunicado conjunto RFB/CGIBS](https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/comite-gestor-do-IBS-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria)).
+> A soma cheia de CBS e IBS, cerca de **26,5%**, é estimativa (com crédito, não cumulativo).
 
 ---
 
@@ -84,6 +83,9 @@ Cliente paga R$ 1.000 → Sistema de pagamento (Pix/maquininha/boleto) intercept
 → Empresa recebe apenas R$ 1.000 − CBS − IBS
 ```
 
+> Sem data oficial de obrigatoriedade até 30/12/2026: um ato conjunto do Comitê Gestor e da Receita
+> define a implantação gradual (LC 214/2025, arts. 31 a 35). Não projete caixa com data presumida.
+
 ### Quem implementa o split
 
 | Canal de pagamento | Responsável pela retenção |
@@ -105,11 +107,12 @@ Calcule o impacto:
 # Simule o impacto do split payment no seu negócio
 python3 tributario/scripts/split_payment_simulator.py \
   --faturamento 50000 \
-  --regime simples \
-  --anexo 3 \
+  --regime presumido \
+  --ano 2027 \
   --pix 60 \
   --cartao 30 \
-  --boleto 10
+  --boleto 10 \
+  --dinheiro 0
 ```
 
 ---
@@ -118,14 +121,15 @@ python3 tributario/scripts/split_payment_simulator.py \
 
 ### MEI
 - **2026:** Sem impacto imediato — MEI está isento no período de teste
-- **2027+:** Monitorar: MEIs com faturamento próximo ao teto podem ser afetados indiretamente
-- **Atenção:** Se você emite NFS-e como MEI, já deve destacar CBS/IBS nos documentos
+- **2027+:** CBS e IBS dentro do DAS fixo (R$ 1); limite de receita sobe para R$ 110 mil (LC 238/2026)
+- Não pode optar por pagar CBS e IBS por fora
 
 ### Simples Nacional
 - Simples continua existindo como regime — não foi extinto
 - O Simples absorverá CBS e IBS no DAS (pagamento unificado será preservado)
-- Transição definida em LC 214/2025 para garantir regra favorável às micro/pequenas
-- **Risco real:** alíquotas efetivas podem subir se a calibração não for favorável
+- Opção semestral de pagar CBS e IBS por fora do DAS: em março para o 2º semestre, em setembro para o 1º
+- **Ponto de atenção:** por dentro, o cliente só toma crédito do que foi pago no DAS; compare em venda entre empresas
+- Destaque na nota: a partir de 01/03/2027 para quem não optou pelo regime regular
 
 ### Lucro Presumido e Real
 - **Maior impacto:** esses regimes sofrem o split payment diretamente nos recebimentos
@@ -137,16 +141,16 @@ python3 tributario/scripts/split_payment_simulator.py \
 
 ## Bloco 4 — O que fazer agora (checklist prático)
 
-### Ações imediatas (2026)
+### Ações imediatas
 
 - [ ] **Emissão de notas:** Verificar se seu sistema emissor (ERP, contador) já destaca
-  CBS e IBS separadamente — é obrigação legal a partir de 2026
-- [ ] **Cadastrar CNPJ fiscal** (se MEI ou autônomo — regra a partir de julho/2026)
+  CBS e IBS separadamente — veja as datas por documento em `tributario/SKILL.md`
+- [ ] **Pessoa física contribuinte de CBS/IBS:** regularizar a inscrição no CNPJ até 28/02/2027
 - [ ] **Conversar com seu contador** sobre qual regime será mais vantajoso na transição
 - [ ] **Mapear seus insumos:** Em Lucro Real/Presumido, quanto de CBS/IBS você paga
   nas compras viram crédito — calcule seu saldo de crédito potencial
 
-### Preparação para split payment (2027–2028)
+### Preparação para split payment (sem data oficial)
 
 - [ ] **Revisar fluxo de caixa:** Quanto do seu capital de giro depende do "float" do imposto?
   Se for alto, você precisará de capital adicional ou ajuste de prazos

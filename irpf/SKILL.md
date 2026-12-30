@@ -12,17 +12,19 @@ tags: [irpf, imposto-de-renda, receita-federal, deducoes, restituicao, pre-preen
 > ⚠️ Orientação educativa. Não substitui contador habilitado no CRC.
 > Os valores calculados são estimativas — valide no programa oficial da Receita Federal.
 
+> Valores conferidos em fontes oficiais em 30/12/2026. **Ainda sem publicação oficial nessa data:** tabela e teto do INSS 2027, limites da Lei 14.133 para 2027 e regras do IRPF 2027. Em 2027, confira esses três na fonte antes de usar.
+
 ---
 
 ## Fluxo Guiado de Declaração
 
-Ao iniciar o tema IRPF, siga **sempre** este roteiro interativo:
+Os limites da etapa 1 são do exercício 2026 (renda de 2025), cujo prazo acabou em 29/05/2026 ([Receita](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/quem); IN RFB 2.312/2026). Para a declaração de 2027 (renda de 2026), confira a instrução normativa da Receita. Roteiro:
 
 ### ETAPA 1 — Verificar obrigatoriedade
 Perguntar ao usuário:
 - Recebeu rendimentos tributáveis acima de **R$ 35.584,00** em 2025?
 - Recebeu rendimentos isentos/não tributáveis acima de **R$ 200.000,00**?
-- Realizou operações na Bolsa de Valores (B3)?
+- Vendeu na Bolsa acima de R$ 40.000 no ano ou teve ganho tributável?
 - Teve ganho de capital na venda de bens?
 - Passou a residir no Brasil em 2025?
 - Tinha bens acima de **R$ 800.000,00** em 31/12/2025?
@@ -45,7 +47,7 @@ Ao receber os dados pré-preenchidos:
 ### ETAPA 3 — Rendimentos
 Orientar o usuário a informar:
 - **Rendimentos tributáveis:** salário, pró-labore, aluguéis, pensão recebida
-- **Rendimentos isentos:** FGTS, indenização rescisória, lucros e dividendos, poupança
+- **Rendimentos isentos:** FGTS, indenização rescisória, poupança, lucros e dividendos (com retenção de 10% quando passam de R$ 50.000 no mês por empresa, desde 2026)
 - **Rendimentos sujeitos a tributação exclusiva:** 13°, PLR, prêmios
 - **Atenção 2026:** apostas esportivas (Lei 14.790/2023) devem ser declaradas
 
@@ -71,7 +73,7 @@ Verificar e orientar sobre cada dedução:
 ### ETAPA 5 — Comparar modelos
 Calcular automaticamente e recomendar:
 - **Modelo Completo:** usa deduções reais detalhadas
-- **Modelo Simplificado:** 20% da renda (máximo R$ 17.640,00/ano)
+- **Modelo Simplificado:** 20% da renda (máximo R$ 17.640,00 no exercício 2027; R$ 16.754,34 no exercício 2026)
 → Indicar qual gera maior restituição ou menor imposto
 
 ### ETAPA 6 — Bens e Direitos
@@ -96,7 +98,7 @@ Alertar sobre os principais erros que caem em malha fina:
 
 ---
 
-## Tabela Progressiva IRPF 2026 (ATUALIZADA — Lei 15.270/2025)
+## Tabelas da renda de 2026 (Leis 15.191/2025 e 15.270/2025)
 
 ### Tabela Mensal
 
@@ -108,7 +110,7 @@ Alertar sobre os principais erros que caem em malha fina:
 | R$ 3.751,06 a R$ 4.664,68 | 22,5% | R$ 675,49 |
 | Acima de R$ 4.664,68 | 27,5% | R$ 908,73 |
 
-### Tabela Anual
+### Tabela Anual (exercício 2027, renda de 2026)
 
 | Base de cálculo | Alíquota | Dedução |
 |-----------------|----------|---------|
@@ -124,9 +126,9 @@ Alertar sobre os principais erros que caem em malha fina:
 **Isenção aposentadoria 65+:** R$ 1.903,98/mês
 
 ### Redução especial (Lei 15.270/2025)
-- Rendimento mensal até R$ 5.000 → redução progressiva de imposto
-- Faixa R$ 5.000 a R$ 7.350 → redução decrescente
-- **Importante:** isenção total de R$ 5.000/mês só vale a partir de 2027
+Vale para a renda recebida desde **janeiro de 2026**, abatida do imposto já calculado pela tabela:
+- Mensal: até R$ 5.000,00 zera (redução de até R$ 312,89); de R$ 5.000,01 a R$ 7.350,00, redução de 978,62 − 0,133145 × rendimento
+- Anual (exercício 2027): até R$ 60.000,00 zera (até R$ 2.694,15); de R$ 60.000,01 a R$ 88.200,00, redução de 8.429,73 − 0,095575 × rendimento
 
 ---
 
@@ -142,30 +144,25 @@ Alertar sobre os principais erros que caem em malha fina:
 
 ---
 
-## Prazos 2026
-- **Entrega:** 15 de março a 30 de maio de 2026
+## Prazos
+- **Exercício 2026:** 23 de março a 29 de maio de 2026 (encerrado)
+- **Exercício 2027:** conferir na Receita Federal
 - **Multa mínima:** R$ 165,74
 - **Multa máxima:** 20% do imposto devido
 
 ---
 
 ## Destinação do IRPF
-O contribuinte pode destinar até **3% do imposto devido** para:
-- Fundos dos Direitos da Criança e do Adolescente (FIA)
-- Fundos do Idoso
-- Incentivos Culturais (Lei Rouanet)
-- Atividade Audiovisual
-- Desporto
-- PRONON / PRONAS/PCD
+Na própria declaração, até 3% do imposto devido para fundos da criança e do adolescente e até 3% para fundos do idoso (só no modelo completo). Cultura, audiovisual, esporte e PRONON/PRONAS dependem de doação feita durante o ano. Confira os limites do exercício na Receita.
 
 ---
 
-## Scripts disponíveis
+## Scripts
 
 ```bash
-# Calcular e comparar modelos com tabela 2026 atualizada
+# Compara completo e simplificado: exercício 2027, renda de 2026, com a redução da Lei 15.270
 python3 scripts/calcular_imposto.py --renda 72000 --dependentes 2 --saude 12000 --inss 7500
 
-# Parsear arquivo .DBK do programa oficial da Receita
+# Ler arquivo .DBK do programa da Receita (não validado com arquivo real; confira os valores)
 python3 scripts/dbk_parser.py --arquivo declaracao.DBK
 ```

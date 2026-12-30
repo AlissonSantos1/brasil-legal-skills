@@ -12,6 +12,8 @@ tags: [cdc, consumidor, garantia, procon, reclamacao, juizado-especial]
 
 > ⚠️ Orientação educativa. Lei 8.078/1990 — Código de Defesa do Consumidor.
 
+> Valores conferidos em fontes oficiais em 30/12/2026. **Ainda sem publicação oficial nessa data:** tabela e teto do INSS 2027, limites da Lei 14.133 para 2027 e regras do IRPF 2027. Em 2027, confira esses três na fonte antes de usar.
+
 ---
 
 ## Direitos Fundamentais
@@ -28,6 +30,7 @@ tags: [cdc, consumidor, garantia, procon, reclamacao, juizado-especial]
 | Produtos/serviços não duráveis | 30 dias |
 | Produtos/serviços duráveis | 90 dias |
 - Prazo conta da entrega (produto) ou término do serviço
+- Vício oculto: o prazo começa quando o defeito aparece (art. 26, § 3º)
 - **Independe** de garantia contratual
 
 ### Garantia Contratual
@@ -40,7 +43,7 @@ Empresa tem **30 dias** para resolver. Se não resolver:
 2. Restituição imediata do valor pago
 3. Abatimento proporcional do preço
 
-Para vícios que tornam o produto impróprio (segurança, risco): troca ou reembolso **imediato**
+Produto essencial, ou conserto que comprometa a qualidade ou o valor: as três opções valem **de imediato** (art. 18, § 3º)
 
 ---
 
@@ -52,7 +55,7 @@ Para vícios que tornam o produto impróprio (segurança, risco): troca ou reemb
 - Loja física com assinatura de recibo
 
 ### 2° Tentativa: Plataformas de reclamação
-- **consumidor.gov.br** — plataforma oficial do governo (empresas são obrigadas a responder)
+- **consumidor.gov.br** — plataforma oficial do governo (só empresas cadastradas, que se comprometem a responder)
 - **Reclame Aqui** — pressão reputacional (empresas costumam resolver)
 
 ### 3° Tentativa: Procon
@@ -62,9 +65,10 @@ Para vícios que tornam o produto impróprio (segurança, risco): troca ou reemb
 - Pode resultar em multa para a empresa
 
 ### 4° Tentativa: Juizado Especial Cível (JEC)
-- Causas até **40 salários mínimos** (R$ 60.720 em 2026): sem advogado obrigatório
-- Causas até **20 salários mínimos** (R$ 30.360): totalmente gratuito
-- Acima de 40 SM: advogado obrigatório
+- Até **20 salários mínimos** (R$ 32.420 em 2026): advogado facultativo (Lei 9.099/1995, art. 9º)
+- De 20 a **40 salários mínimos** (R$ 64.840 em 2026): advogado obrigatório
+- Acima de 40: fora do Juizado, salvo renúncia ao excedente
+- Sem custas no primeiro grau, qualquer que seja o valor (art. 54); o recurso paga preparo e exige advogado
 
 **O que levar ao JEC:**
 - Documentos de compra (nota fiscal, boleto, extrato)
@@ -80,17 +84,18 @@ Para vícios que tornam o produto impróprio (segurança, risco): troca ou reemb
 - Vantagem exagerada (juros abusivos, cláusulas leoninas)
 - Constrangimento ou ameaça
 - Recusa de venda à vista
-- Cobrar mais caro no cartão (em alguns estados é ilegal)
+
+Preço diferente por meio ou prazo de pagamento é **permitido**, desde que informado (Lei 13.455/2017).
 
 ## Publicidade Enganosa (art. 37)
 - Empresa é obrigada a cumprir o que anuncia (oferta vincula)
-- Promoção com prazo deve ser respeitada mesmo que esgote
+- Promoção vale no prazo e nas condições anunciadas; limite de estoque precisa estar no anúncio
 - Comparações falsas com concorrentes são proibidas
 
 ---
 
 ## Serviços Essenciais — Regras especiais
 (Energia, água, telefonia, planos de saúde, bancos)
-- Corte de serviço essencial à noite ou aos finais de semana: **proibido** (salvo inadimplência prévia comunicada)
+- Corte por falta de pagamento exige aviso prévio e não pode começar na sexta, no sábado, no domingo, em feriado ou na véspera (Lei 14.015/2020)
 - SAC disponível 24h
 - Tempo máximo de espera no atendimento telefônico: legislação específica por setor

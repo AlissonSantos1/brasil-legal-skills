@@ -12,6 +12,8 @@ tags: [societario, empresa, ltda, socios, contrato-social, alvara, conflito-soci
 
 > ⚠️ Orientação educativa. Para contratos e conflitos societários, consulte advogado na OAB.
 
+> Valores conferidos em fontes oficiais em 30/12/2026. **Ainda sem publicação oficial nessa data:** tabela e teto do INSS 2027, limites da Lei 14.133 para 2027 e regras do IRPF 2027. Em 2027, confira esses três na fonte antes de usar.
+
 ---
 
 ## Vale a pena ter sócio?
@@ -41,7 +43,7 @@ Antes de escolher o tipo jurídico, orientar o usuário com as perguntas certas:
 
 | Tipo | Sócios | Faturamento | Responsabilidade | Indicado para |
 |------|--------|-------------|-----------------|---------------|
-| MEI | 1 | Até R$ 81k/ano | Ilimitada | Autônomo iniciante |
+| MEI | 1 | Até R$ 81 mil em 2026; R$ 110 mil em 2027 (LC 238/2026) | Ilimitada | Autônomo iniciante |
 | SLU | 1 | Sem limite | Limitada | Profissional liberal solo |
 | LTDA | 2+ (ou 1 unipessoal) | Sem limite | Limitada às cotas | A maioria das empresas |
 | SA Fechada | 2+ | Sem limite | Limitada às ações | Grandes operações |
@@ -61,11 +63,11 @@ Antes de escolher o tipo jurídico, orientar o usuário com as perguntas certas:
 - Fiscalizar a gestão da empresa
 - Votar nas deliberações sociais
 - Retirar-se da sociedade (com aviso de 60 dias se prazo indeterminado)
-- Preferência na compra de cotas de outro sócio que deseja sair
+- Preferência na compra de cotas, **se o contrato social previr** (na LTDA sem cláusula, vale o art. 1.057)
 
 ### Deveres fundamentais
 - Integralizar o capital subscrito
-- Não concorrer com a sociedade (cláusula de não concorrência)
+- Não concorrer com a sociedade (deixe em cláusula expressa)
 - Lealdade à sociedade
 - Sigilo das informações da empresa
 
@@ -120,7 +122,7 @@ Tipos de contratos gerados:
 ### Alvarás obrigatórios
 | Alvará | Órgão | Quando obrigatório |
 |--------|-------|-------------------|
-| Alvará de Funcionamento | Prefeitura | Sempre |
+| Alvará de Funcionamento | Prefeitura | Regra geral; atividade de baixo risco é dispensada (Lei 13.874/2019, art. 3º, I) |
 | Vigilância Sanitária | ANVISA/Estadual | Alimentos, saúde, farmácias |
 | Corpo de Bombeiros (AVCB) | CBPMESP/Estadual | Imóveis com público |
 | Licença Ambiental | IBAMA/Estadual | Atividades com impacto ambiental |
@@ -134,17 +136,3 @@ Tipos de contratos gerados:
 
 > As certidões são exigidas em licitações, financiamentos e contratos com o governo.
 
----
-
-## Scripts disponíveis
-
-```bash
-# Recomendar melhor tipo de empresa
-python3 scripts/tipo_societario.py --faturamento 200000 --socios 2 --atividade servicos
-
-# Calcular distribuição de cotas e lucros
-python3 scripts/distribuicao_lucros.py --lucro 50000 --cotas "60,40"
-
-# Gerar checklist de abertura por estado
-python3 scripts/checklist_abertura.py --tipo ltda --estado SP
-```

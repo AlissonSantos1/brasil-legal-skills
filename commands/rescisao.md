@@ -25,8 +25,9 @@ Ao receber `/rescisao`, colete os dados **em uma única pergunta**:
 >
 > Me informe:
 > - **Salário bruto** mensal (R$)?
-> - **Quanto tempo** de empresa? (ex: 2 anos e 4 meses, ou 28 meses)
+> - **Data de admissão** e **último dia trabalhado**?
 > - **Tipo de saída**: demissão sem justa causa / com justa causa / pedido de demissão / acordo mútuo?
+> - **Aviso prévio**: trabalhado, indenizado ou não cumprido?
 > - **Saldo do FGTS** acumulado (R$)? (se não souber, deixa em branco)
 > - Tem **férias vencidas** (não tiradas)?
 >

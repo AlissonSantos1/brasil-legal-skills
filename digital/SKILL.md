@@ -12,6 +12,8 @@ tags: [lgpd, marco-civil, protecao-dados, privacidade, digital, cookies]
 
 > ⚠️ Orientação educativa. Lei 13.709/2018 (LGPD) e Lei 12.965/2014 (Marco Civil).
 
+> Valores conferidos em fontes oficiais em 30/12/2026. **Ainda sem publicação oficial nessa data:** tabela e teto do INSS 2027, limites da Lei 14.133 para 2027 e regras do IRPF 2027. Em 2027, confira esses três na fonte antes de usar.
+
 ---
 
 ## LGPD — Lei Geral de Proteção de Dados
@@ -24,7 +26,7 @@ tags: [lgpd, marco-civil, protecao-dados, privacidade, digital, cookies]
 - IP, localização, cookies de navegação
 - Dados sensíveis: saúde, biometria, raça, religião, orientação sexual → proteção reforçada
 
-### Bases legais para tratar dados (art. 7°)
+### Bases legais para tratar dados (art. 7°, principais; são dez. Dado sensível: art. 11, sem legítimo interesse)
 1. **Consentimento** — expresso, específico, informado
 2. **Obrigação legal** — cumprimento de lei
 3. **Execução de contrato** — necessário para o serviço
@@ -46,7 +48,7 @@ tags: [lgpd, marco-civil, protecao-dados, privacidade, digital, cookies]
 - [ ] Consentimento explícito nos formulários
 - [ ] Acordo com fornecedores que tratam dados (DPA)
 - [ ] Canal para atender direitos dos titulares
-- [ ] DPO nomeado (se necessário)
+- [ ] Encarregado nomeado (agente de pequeno porte pode ser dispensado: Res. CD/ANPD 2/2022)
 - [ ] Plano de resposta a incidentes
 
 ### Multas (art. 52)
@@ -54,8 +56,8 @@ tags: [lgpd, marco-civil, protecao-dados, privacidade, digital, cookies]
 - Advertência, publicização da infração, bloqueio ou eliminação dos dados
 
 ### Vazamento de dados
-- Empresa deve notificar a **ANPD** em prazo razoável
-- Deve comunicar os titulares afetados
+- Se houver risco ou dano relevante, o controlador comunica a **ANPD e os titulares em 3 dias úteis** (Res. CD/ANPD 15/2024, arts. 6º e 9º); dá para complementar em 20 dias úteis
+- O operador avisa o controlador
 - Guardar registros do incidente
 
 ---
@@ -68,9 +70,13 @@ tags: [lgpd, marco-civil, protecao-dados, privacidade, digital, cookies]
 - Liberdade de expressão
 
 ### Responsabilidade de plataformas
-- Plataformas **não são responsáveis** por conteúdo de terceiros **a priori**
-- Passam a ser responsáveis se não removerem conteúdo ilícito após **notificação judicial**
-- Exceção: nudez/pornografia não consentida → remoção obrigatória sem ordem judicial
+O STF declarou o art. 19 **parcialmente inconstitucional** (Tema 987, tese de 27/06/2025; embargos julgados em 2026). A regra "só com ordem judicial" não vale mais como regra geral:
+- Crime ou ato ilícito: responde se não remover após **notificação extrajudicial** (lógica do art. 21)
+- Crimes contra a honra: segue o art. 19 (ordem judicial), sem impedir a remoção por notificação
+- Anúncio pago, impulsionamento e rede de robôs: responsabilidade presumida
+- Nudez não consentida: remoção por notificação (art. 21)
+
+Leia a tese no portal do STF antes de citar.
 
 ### Dados de conexão
 - Provedores devem guardar logs por **1 ano** (conexão) e **6 meses** (aplicações)

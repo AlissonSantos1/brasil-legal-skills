@@ -44,10 +44,6 @@ Assistente jurídico e tributário especializado no **direito brasileiro**.
 
 ---
 
-## Módulos disponíveis
-
-| Módulo | Arquivo | Cobertura |
-|--------|---------|-----------|
 ## Autoria e Atribuição
 
 Esta skill é obra intelectual de **Alisson Santos** ([@AlissonSantos1](https://github.com/AlissonSantos1)),
@@ -80,4 +76,4 @@ disponível em https://github.com/AlissonSantos1/brasil-legal-skills"*.
 | 🔐 Digital | `digital/SKILL.md` | LGPD, Marco Civil da Internet, proteção de dados |
 | 📄 Contratos | `contratos/SKILL.md` | Locação, prestação de serviços, compra e venda |
 | 🏛️ Licitações | `licitacoes/SKILL.md` | Lei 14.133/2021, modalidades, participação, recursos |
-| 💊 Previdência | `previdencia/SKILL.md` | INSS, aposentadoria, benefícios, regras de transição 2026 |
+| 💊 Previdência | `previdencia/SKILL.md` | INSS, aposentadoria, benefícios, regras de transição 2026 e 2027 |

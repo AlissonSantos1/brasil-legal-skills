@@ -61,7 +61,7 @@ E aí você:
 → Passo a passo: SAC → consumidor.gov.br → Procon → JEC.
 
 "Quando posso me aposentar? Qual regra é mais vantajosa pra mim?"
-→ Análise das 4 regras de transição 2026 com base na sua situação.
+→ Análise das regras de transição de 2026 e 2027 com base na sua situação.
 ```
 
 ---
@@ -99,7 +99,7 @@ E aí você:
 - Calculadora de **valor por hora**
 - Rescisão completa (sem justa causa, com justa causa, pedido, acordo)
 - Calculadora de **INSS progressivo**
-- Estimativa de **aposentadoria** com regras de transição 2026
+- Estimativa de **aposentadoria** com regras de transição 2026 e 2027
 - **Orientação jurídica trabalhista** — análise de provas, prazos, foro
 - Referência: [CLT completa](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm)
 
@@ -153,7 +153,7 @@ E aí você:
 ### 💊 Previdência Social — INSS e Aposentadoria
 > *"Planeje sua aposentadoria agora, enquanto dá tempo"*
 
-- **4 regras de transição 2026** — qual é mais vantajosa para você
+- **Regras de transição 2026 e 2027** — qual é mais vantajosa para você
 - Cálculo da **contribuição INSS** (tabela progressiva)
 - Estimativa de **valor da aposentadoria**
 - Benefícios: auxílio-doença, salário-maternidade, pensão por morte, BPC
@@ -194,7 +194,7 @@ Após instalar, basta perguntar naturalmente em português:
 "Quando posso me aposentar? Sou homem, 45 anos, contribuindo há 22 anos"
 
 # Tributário
-"Como abro um MEI para desenvolvimento de software?"
+"Como abro um MEI para vender roupas?"
 "O que muda para minha empresa com a Reforma Tributária 2026?"
 "Como o split payment vai afetar meu fluxo de caixa?"
 /reforma split          # foco no split payment
@@ -227,11 +227,12 @@ python3 irpf/scripts/calcular_imposto.py \
 
 # Rescisão CLT
 python3 trabalhista/scripts/rescisao_calculator.py \
-  --salario 4500 --meses 36 --tipo sem_justa_causa --fgts 15000
+  --salario 4500 --admissao 2023-03-10 --saida 2026-11-20 \
+  --tipo sem_justa_causa --fgts 15000
 
 # Simples Nacional — alíquota efetiva
 python3 tributario/scripts/simples_nacional.py \
-  --receita 25000 --anexo 3
+  --receita 25000 --rbt12 280000 --anexo 3
 
 # CLT vs PJ — qual compensa mais
 python3 trabalhista/scripts/clt_vs_pj.py \
@@ -239,13 +240,18 @@ python3 trabalhista/scripts/clt_vs_pj.py \
 
 # Estimativa de aposentadoria
 python3 previdencia/scripts/aposentadoria_estimativa.py \
-  --idade 45 --contribuicoes 22 --salario_medio 6000 --sexo masculino
+  --idade 45 --contribuicoes 22 --salario-medio 6000 --sexo M --pre-reforma
 
 # Split payment — impacto no fluxo de caixa (Reforma Tributária EC 132/2023)
 python3 tributario/scripts/split_payment_simulator.py \
-  --faturamento 50000 --regime simples --anexo 3 \
+  --faturamento 50000 --regime presumido --ano 2027 \
   --pix 60 --cartao 30 --boleto 5 --dinheiro 5
+
+# Confere as calculadoras contra os valores oficiais de 2026 e 2027
+python3 check.py
 ```
+
+As calculadoras de salário, INSS, CLT vs PJ, Simples e aposentadoria usam o ano atual. Para outro ano: `ANO=2026 python3 ...`.
 
 ---
 
@@ -253,10 +259,11 @@ python3 tributario/scripts/split_payment_simulator.py \
 
 | Área | Legislação |
 |------|-----------|
-| IRPF | Decreto 9.580/2018 · IN RFB 2.255/2025 · Lei 15.270/2025 |
-| Simples Nacional | LC 123/2006 · Resoluções CGSN |
+| IRPF | Decreto 9.580/2018 · IN RFB 2.312/2026 · Leis 15.191/2025 e 15.270/2025 |
+| Simples Nacional | LC 123/2006 · LC 238/2026 (limite do MEI) · Resoluções CGSN |
 | Reforma Tributária | EC 132/2023 · LC 214/2025 (CBS/IBS/IS) |
-| CLT | Decreto-Lei 5.452/1943 · Lei 13.467/2017 |
+| PIS/COFINS (benefícios) | LC 224/2025 |
+| CLT | Decreto-Lei 5.452/1943 · Lei 13.467/2017 · EC 141/2026 (jornada) |
 | Previdência | EC 103/2019 · Lei 8.213/1991 |
 | Consumidor | Lei 8.078/1990 (CDC) |
 | LGPD | Lei 13.709/2018 |
